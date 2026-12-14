@@ -121,8 +121,10 @@ def site_info(repo: Path, data: dict) -> dict:
     src = (repo / "index.html").read_text(encoding="utf-8")
     m = re.search(r"<title>(.*?)</title>", src, re.S)
     title = re.sub(r"\s+", " ", m.group(1)).strip() if m else repo.name
-    label = title.split("|")[0].strip()
-    for suf in (" 생활정보", "생활정보"):
+    # 2026-12-14 — <title> 키워드형 전환에 맞춰 og:site_name 을 우선 사용한다.
+    sm = re.search(r'<meta property="og:site_name" content="(.*?)"', src)
+    label = re.sub(r"\s+", " ", sm.group(1)).strip() if sm else title.split("|")[0].strip()
+    for suf in (" 통합생활정보", " 생활정보", "생활정보"):
         if label.endswith(suf):
             label = label[: -len(suf)].strip()
     dm = re.search(r'<meta name="description" content="(.*?)"', src, re.S)
@@ -416,7 +418,7 @@ def render_page(site: Site, path: str, title: str, desc: str, h1: str, lead: str
 <body>
 <header class="top"><div class="wrap">
 <a class="back" href="{back}">← {esc(site.label if site.label.endswith("생활정보") else site.label + " 생활정보")} 열기</a>
-<p class="site">{esc(getattr(site, "display", site.title))}</p>
+<p class="site">{esc(site.display)}</p>
 </div></header>
 <main><div class="wrap">
 <h1>{esc(h1)}</h1>
@@ -1387,7 +1389,9 @@ def build_hub(repo: Path, sites_dir: Path | None = None, dry=False):
     regions = json.loads(regions_file.read_text(encoding="utf-8"))["regions"]
     src = (repo / "index.html").read_text(encoding="utf-8")
     m = re.search(r"<title>(.*?)</title>", src, re.S)
-    label = re.split(r"\s+[—–|]\s+", re.sub(r"\s+", " ", m.group(1)).strip())[0].strip()
+    sm2 = re.search(r'<meta property="og:site_name" content="(.*?)"', src)
+    label = (re.sub(r"\s+", " ", sm2.group(1)).strip() if sm2
+             else re.split(r"\s+[—–|]\s+", re.sub(r"\s+", " ", m.group(1)).strip())[0].strip())
     base = f"https://seosan-info.github.io/{repo.name}/" if repo.name != "seosan-info.github.io" else "https://seosan-info.github.io/"
     path = "guide/"
     tot = Counter()
