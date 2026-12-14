@@ -791,6 +791,16 @@ footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:
     return out;
   }
 
+  function hubLine(){
+    /* 허브처럼 화면에 쌓인 자료가 없는 사이트는 권역 카드 이름으로 요약한다. */
+    try {
+      var els = document.querySelectorAll('.regions .card b'), names = [];
+      for (var i = 0; i < els.length; i++) names.push((els[i].textContent || '').replace(/\s+/g, ''));
+      if (!names.length) return '';
+      return '· ' + REGION + ' ' + names.length + '개 권역 — ' + names.join(' · ');
+    } catch (e) { return ''; }
+  }
+
   function summary(){
     var c = counts(), t = kst();
     var day = ['일', '월', '화', '수', '목', '금', '토'][t.getUTCDay()];
@@ -800,6 +810,10 @@ footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:
     if (c.kids)    lines.push('· 아이 나들이 ' + c.kids + '곳');
     if (c.events)  lines.push('· 이번 주말 축제·공연 ' + c.events + '건');
     if (c.deals)   lines.push('· ' + (t.getUTCMonth() + 1) + '월 할인·이벤트 ' + c.deals + '개 브랜드');
+    if (lines.length === 1){
+      var hl = hubLine();
+      if (hl) lines.push(hl);
+    }
     lines.push('👉 ' + SITE);
     return lines.join('\n');
   }
