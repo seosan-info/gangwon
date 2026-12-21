@@ -10,3 +10,6 @@ https://seosan-info.github.io/gangwon/
 - `guide/index.html` — 지역별·주제별 전체 목록 색인(검색 유입용)
 - `?me=1` 은 지역 카드와 권역 이동 링크로 그대로 이어집니다(조회수 집계 제외).
 - 통계: Firebase RTDB `site_stats/gangwon`
+
+## 2026-12-21 추가
+- 횡성군(`hoengseong`) 카드·가이드 연결 — 지역 9곳 (README 상단의 6개 권역 문구는 초기 작성분)
