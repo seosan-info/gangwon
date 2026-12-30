@@ -1,6 +1,6 @@
 # 강원 통합생활정보 (gangwon)
 
-https://seosan-info.github.io/gangwon/
+https://today-local.com/gangwon/
 
 원주 · 춘천 · 강릉 · 동해·삼척 · 속초·양양 · 평창·정선 6개 권역의 생활정보 사이트로 가는 통합 허브입니다.
 허브는 지역 카드만 두고, 실제 수록 내용은 각 지역 저장소(`wonju`, `chuncheon`, `gangneung`,
