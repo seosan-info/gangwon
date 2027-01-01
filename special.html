@@ -178,13 +178,13 @@ line-height:1.45;text-align:center;word-break:keep-all;opacity:0;pointer-events:
   }
   function text(){
     var t = new Date(Date.now() + 9*3600e3);
-    return '[' + REGION + ' 연말 특집] 아이랑 실내 나들이·문 여는 병원·약국\n👉 ' + SITE + 'special.html';
+    return '[' + REGION + ' 연휴 특집] 아이랑 실내 나들이·문 여는 병원·약국\n👉 ' + SITE + 'special.html';
   }
   btn.addEventListener('click', function(){
     var msg = text();
     if (navigator.share && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')){
       try{
-        var p = navigator.share({ title: '[' + REGION + '] 크리스마스·연말연시 특집', text: msg });
+        var p = navigator.share({ title: '[' + REGION + '] 연휴 특집', text: msg });
         if (p && p.then) p.then(function(){}, function(err){ if (err && err.name === 'AbortError') return; legacy(msg) && toast('복사했어요. 카톡·단톡방에 붙여넣기 하세요'); });
         return;
       }catch(e){}
@@ -238,8 +238,10 @@ line-height:1.45;text-align:center;word-break:keep-all;opacity:0;pointer-events:
       .replace(/🎄/g, h[6])
       .replace(/🎅/g, h[6])
       .replace(/12\.19~1\.5/g, h[4])
+      .replace(/12\/19~1\/5/g, h[4])
       .replace(/12월\s*19일\s*~\s*1월\s*5일/g, h[5])
       .replace(/12월\s*27일\s*~\s*1월\s*5일/g, h[5])
+      .replace(/연말\s*특집/g, h[3] + ' 특집')
       .replace(/연말 공연·축제/g, h[3] + ' 공연·축제');
   }
   function walk(el){
@@ -253,7 +255,7 @@ line-height:1.45;text-align:center;word-break:keep-all;opacity:0;pointer-events:
       if (r !== v) nodes[i].nodeValue = r;
     }
   }
-  var SEL = 'h1,.lead,.tag,.tb-t,.tb-chip,.hero-kicker,.kick,header.hero,header.se-hero,.se-hero,.hero,header.top .site,.fine,.topbar';
+  var SEL = 'h1,.lead,.tag,.tb-t,.tb-chip,.hero-kicker,.kick,header.hero,header.se-hero,.se-hero,.hero,header.top .site,.fine,.topbar,.meta,main h2';
   var els = document.querySelectorAll(SEL);
   for (var i = 0; i < els.length; i++) walk(els[i]);
   var panels = document.querySelectorAll('.hx-panel');
